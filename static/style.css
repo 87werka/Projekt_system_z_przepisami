@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Quicksand:wght@500&display=swap');
+
+article {
+    text-align: center;
+}
+
+body {
+    background-color: #f4efed;
+    color: #170106;
+    font-family: "Cormorant Garamond", sans-serif;
+}
+
+h1, h2 {
+    font-family: "Italiana", serif;
+    font-weight: bold;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 30px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 32px;
+}
+section p {
+    text-align: center;
+    font-size: 16px;
+}
+
+header h1 {
+    text-align: center;
+}
+
+header p {
+    text-align: center;
+}
+
+nav {
+    text-align: center;
+    padding: 20px;
+}
+
+nav a {
+    color: #471436;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+section img {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+article {
+    text-align: center;
+}
