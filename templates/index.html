@@ -1,54 +1,23 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Przepisy</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    
-    <header>
-        <nav>
-            <a href="index.html">Strona główna</a>
-            <a href="#">Dodaj przepis</a>
-            <a href="#">Ulubione</a>
-            <a href="#">Zaloguj się</a>
-            <a href="#">Zarejestruj się</a>
-        </nav>
 
-        <h1>Przepisy</h1>
-        <p>Przepisy, które zawsze wychodzą</p>
+{% extends "base.html" %}
 
-        
-    </header>
-
-        <main>
-
+{% block content %}
+    <main>
         <section>
             <h2>Comfort food</h2>
             <p>.................</p>
             <article>
                 <a href="{{ url_for('recipe') }}">
-                    <img src="{{ url_for('static', filename='images/pomaranczowy.jpg') }}" alt="Kurczak pomarańczowy">                    
+                    <img src="{{ url_for('static', filename='images/pomaranczowy.jpg') }}" alt="Kurczak pomarańczowy">
                 </a>
                 <h3>Kurczak pomarańczowy</h3>
                 <p> Najlepszy kurczak, który zawsze wychodzi ze świeżą pomarańczą</p>
             </article>
+        </section>
 
-        </section> 
         <section>
             <h2>Trochę dłuższe . . .</h2>
             <p>.................</p>
         </section>
-
-        </main>
-
-        <footer>
-            <p>Weronika Mazurowicz &copy; 2026</p>
-        </footer>
-
-
-    
-</body>
-</html>
+    </main>
+{% endblock %}

@@ -1,30 +1,19 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurczak pomarańczowy</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <header>
-        <nav>
-            <a href="{{ url_for('home') }}">Strona główna</a>
-            <a href="#">Dodaj przepis</a>
-            <a href="#">Ulubione</a>
-            <a href="#">Zaloguj się</a>
-            <a href="#">Zarejestruj się</a>
-        </nav>
-        <h1>Kurczak pomarańczowy</h1>
-    </header>
 
+{% extends "base.html" %}
+
+{% block title %}Kurczak pomarańczowy{% endblock %}
+
+{% block header %}
+    <h1>Kurczak pomarańczowy</h1>
+{% endblock %}
+
+{% block content %}
     <main class="recipe-layout">
         <section class="recipe-photo">
             <img src="{{ url_for('static', filename='images/pomaranczowy.jpg') }}" alt="Kurczak pomarańczowy">
-        
-        <p>Czas przygotowania: 30 minut</p>
+            <p>Czas przygotowania: 30 minut</p>
         </section>
-        
+
         <section class="ingredients">
             <h2>Składniki</h2>
 
@@ -43,7 +32,6 @@
                 <li>Sezam</li>
                 <li>Szczypiorek</li>
                 <li>Ryż lub makaron ryżowy</li>
-                
             </ul>
         </section>
 
@@ -56,15 +44,7 @@
                 <li>Kurczaka odsączamy z tłuszczu np. na papierze. W tym samym czasie mieszamy składniki na czas i wylewamy na patelnie. Gdy sos się skarmelizuje, wyłączamy ogień oraz wrzucamy kurczaka do sosu.</li>
                 <li>Podajmy z ryżem lub makaronem ryżowym.</li>
                 <li>Jemy ze smakiem.</li>
-
-
             </ol>
         </section>
     </main>
-
-
-    <footer>
-
-    </footer>
-</body>
-</html>
+{% endblock %}
