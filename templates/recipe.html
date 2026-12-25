@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kurczak pomarańczowy</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
         <nav>
-            <a href="index.html">Strona główna</a>
+            <a href="{{ url_for('home') }}">Strona główna</a>
             <a href="#">Dodaj przepis</a>
             <a href="#">Ulubione</a>
             <a href="#">Zaloguj się</a>
@@ -20,7 +20,7 @@
 
     <main class="recipe-layout">
         <section class="recipe-photo">
-            <img src="../static/images/pomaranczowy.jpg" alt="Kurczak pomarańczowy">
+            <img src="{{ url_for('static', filename='images/pomaranczowy.jpg') }}" alt="Kurczak pomarańczowy">
         
         <p>Czas przygotowania: 30 minut</p>
         </section>
