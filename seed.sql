@@ -1,5 +1,6 @@
 INSERT INTO recipes (
     name,
+    slug,
     category,
     description,
     image,
@@ -9,6 +10,7 @@ INSERT INTO recipes (
 )
 VALUES (
     'Kurczak pomarańczowy',
+    'kurczak-pomaranczowy',
     'Comfort food',
     'Najlepszy kurczak, który zawsze wychodzi ze świeżą pomarańczą',
     'pomaranczowy.jpg',

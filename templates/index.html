@@ -3,21 +3,35 @@
 
 {% block content %}
     <main>
+        <!--<p>Liczba przepisów w bazie: {{ recipes | length }}</p>-->
         <section>
             <h2>Comfort food</h2>
             <p>.................</p>
+            {% for recipe in recipes if recipe["category"] == "Comfort food" %}
             <article>
-                <a href="{{ url_for('recipe') }}">
-                    <img src="{{ url_for('static', filename='images/pomaranczowy.jpg') }}" alt="Kurczak pomarańczowy">
+                <a href="{{ url_for('recipe', slug=recipe['slug']) }}">
+                    <img src="{{ url_for('static', filename='images/' ~ recipe["image"]) }}" alt="Kurczak pomarańczowy">
                 </a>
-                <h3>Kurczak pomarańczowy</h3>
-                <p> Najlepszy kurczak, który zawsze wychodzi ze świeżą pomarańczą</p>
+                <h3>{{ recipe["name"] }}</h3>
+                <p><p>{{ recipe["description"] }}</p></p>
             </article>
+            {% endfor %}
         </section>
 
         <section>
             <h2>Trochę dłuższe . . .</h2>
             <p>.................</p>
+
+            {% for recipe in recipes if recipe["category"] == "Trochę dłuższe . . ." %}
+            <article>
+                <a href="{{ url_for('recipe', slug=recipe['slug']) }}">
+                    <img src="{{ url_for('static', filename='images/' ~ recipe["image"]) }}" alt="{{ recipe['name'] }}">
+                    <h3>{{ recipe["name"] }}</h3>
+                    <p>{{ recipe["description"] }}</p>
+
+                </a>
+            </article>
+        {% endfor %}
         </section>
     </main>
 {% endblock %}
