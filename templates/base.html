@@ -11,11 +11,18 @@
     <header>
         <nav>
             <a href="{{ url_for('home') }}">Strona główna</a>
-            <a href="#">Dodaj przepis</a>
-            <a href="#">Ulubione</a>
-            <a href="#">Zaloguj się</a>
-            <a href="{{ url_for('register') }}">Zarejestruj się</a>
+
+            {% if session.get("user_id") %}
+                <a href="#">Ulubione</a>
+                <form action="{{ url_for('logout') }}" method="POST" class="logout-form">
+                    <button type="submit">Wyloguj się</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}">Zaloguj się</a>
+                <a href="{{ url_for('register') }}">Zarejestruj się</a>
+            {% endif %}
         </nav>
+        
         {% block header %}
             <h1>Przepisy</h1>
             <p>Przepisy, które zawsze wychodzą</p>

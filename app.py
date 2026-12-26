@@ -1,8 +1,10 @@
+import os
 import sqlite3
 
-from flask import Flask, render_template, abort, request
-from werkzeug.security import generate_password_hash
+from flask import Flask, render_template, abort, request, session, redirect, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
 def get_db_connection():
     connection = sqlite3.connect("recipes.db")
@@ -66,6 +68,36 @@ def register():
         return render_template("register.html", success="Konto zostało utworzone.")
 
     return render_template("register.html")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        connection = get_db_connection()
+
+        user = connection.execute(
+            "SELECT * FROM users WHERE email = ?",
+            (email,)
+        ).fetchone()
+
+        connection.close()
+
+        if user is None or not check_password_hash(user["password_hash"], password):
+            return render_template("login.html", error="Nieprawidłowy e-mail lub hasło.")
+
+        session.clear()
+        session["user_id"] = user["id"]
+
+        return redirect(url_for("home"))
+
+    return render_template("login.html")
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
 
 if __name__ == "__main__":
     app.run(debug=True)

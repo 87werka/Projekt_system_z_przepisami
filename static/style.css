@@ -151,7 +151,20 @@ article {
 
 .auth-form button {
     background: #9c708d;
-    color: #f4efed;
+    color: #471436;
     border: none;
     padding: 8px;
+}
+
+.logout-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.logout-form button {
+    background: none;
+    border: none;
+    color: #471436;
+    font: inherit;
+    cursor: pointer;
 }
