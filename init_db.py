@@ -1,5 +1,6 @@
 import sqlite3
 connection = sqlite3.connect("recipes.db")
+connection.execute("PRAGMA foreign_keys = ON")
 
 with open("schema.sql", encoding="utf-8") as file:
     connection.executescript(file.read())

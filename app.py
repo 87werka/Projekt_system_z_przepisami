@@ -9,6 +9,7 @@ app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 def get_db_connection():
     connection = sqlite3.connect("recipes.db")
     connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
 def get_current_user():
