@@ -2,6 +2,14 @@
 {% extends "base.html" %}
 
 {% block content %}
+    <form action="{{ url_for('home') }}" method="GET" class="search-form">
+        <input type="search" name="search" placeholder="Wyszukaj przepis ..." aria-label="Wyszukaj przepis" value="{{ search }}">
+        <button type = "submit">Szukaj</button>
+    </form>
+    {% if search and not recipes %}
+        <p class="search-message">Nie ma takiego przepisu jak "{{ search }}".</p>
+    {% endif %}
+
     <main>
         <!--<p>Liczba przepisów w bazie: {{ recipes | length }}</p>-->
         <section>
@@ -13,7 +21,7 @@
                     <img src="{{ url_for('static', filename='images/' ~ recipe["image"]) }}" alt="Kurczak pomarańczowy">
                 </a>
                 <h3>{{ recipe["name"] }}</h3>
-                <p><p>{{ recipe["description"] }}</p></p>
+                <p>{{ recipe["description"] }}</p>
             </article>
             {% endfor %}
         </section>

@@ -1,6 +1,6 @@
 import sqlite3
 
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request
 app = Flask(__name__)
 
 def get_db_connection():
@@ -10,10 +10,19 @@ def get_db_connection():
 
 @app.route("/")
 def home():
+    search = request.args.get("search", "").strip()
     connection = get_db_connection()
-    recipes = connection.execute("SELECT * FROM recipes").fetchall()
+
+    if search:
+        recipes = connection.execute(
+            "SELECT * FROM recipes WHERE name LIKE ?",
+            ("%" + search + "%",)
+        ).fetchall()
+    else:
+        recipes = connection.execute("SELECT * FROM recipes").fetchall()
+
     connection.close()
-    return render_template("index.html", recipes=recipes)
+    return render_template("index.html", recipes=recipes, search=search)
 
 @app.route("/recipe/<slug>")
 def recipe(slug):
