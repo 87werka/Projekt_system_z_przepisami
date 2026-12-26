@@ -128,3 +128,30 @@ article {
     font-size: 20px;
     margin: 20px auto;
 }
+
+.auth-layout {
+    display: block;
+}
+
+.auth-form {
+    width: 80%;
+    max-width: 350px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form input {
+    background: transparent;
+    border: 1px solid #9c708d;
+    border-radius: 5px;
+    padding: 8px;
+    margin-bottom: 15px;
+}
+
+.auth-form button {
+    background: #9c708d;
+    color: #f4efed;
+    border: none;
+    padding: 8px;
+}

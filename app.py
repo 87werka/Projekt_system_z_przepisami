@@ -1,6 +1,7 @@
 import sqlite3
 
 from flask import Flask, render_template, abort, request
+from werkzeug.security import generate_password_hash
 app = Flask(__name__)
 
 def get_db_connection():
@@ -32,6 +33,39 @@ def recipe(slug):
     if recipe is None:
         abort(404)
     return render_template("recipe.html", recipe=recipe)
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not username or not email or not password:
+            return render_template("register.html", error="Uzupełnij wszystkie pola.")
+
+        if len(password) < 8:
+            return render_template("register.html", error="Hasło musi zawierać co najmniej 8 znaków.")
+
+        password_hash = generate_password_hash(password)
+
+        connection = get_db_connection()
+
+        try:
+            connection.execute(
+                "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)",
+                (username, email, password_hash)
+            )
+            connection.commit()
+
+        except sqlite3.IntegrityError:
+            return render_template("register.html", error="Nazwa użytkownika lub adres e-mail są już zajęte.")
+
+        finally:
+            connection.close()
+        return render_template("register.html", success="Konto zostało utworzone.")
+
+    return render_template("register.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
