@@ -11,6 +11,33 @@ def get_db_connection():
     connection.row_factory = sqlite3.Row
     return connection
 
+def get_current_user():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return None
+
+    connection = get_db_connection()
+
+    user = connection.execute(
+        "SELECT id, username, email, role FROM users WHERE id = ?",
+        (user_id,)
+    ).fetchone()
+
+    connection.close()
+
+    return user
+
+@app.context_processor
+def inject_user():
+    return {"current_user": get_current_user()}
+
+def check_admin():
+    user = get_current_user()
+
+    if user is None or user["role"] != "admin":
+        abort(403)
+
 @app.route("/")
 def home():
     search = request.args.get("search", "").strip()
@@ -98,6 +125,11 @@ def login():
 def logout():
     session.clear()
     return redirect(url_for("home"))
+
+@app.route("/add-recipe")
+def add_recipe():
+    check_admin()
+    return "Dodawanie przepisu"
 
 if __name__ == "__main__":
     app.run(debug=True)
